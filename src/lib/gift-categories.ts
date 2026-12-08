@@ -66,7 +66,7 @@ export const GIFT_CATEGORIES: GiftCategory[] = [
     ["domino", "Dominó"],
     ["sopa", "Sopa de letras"],
   ]),
-  category("juguetes", "🧸", "Juguetes (para niños)", [
+  category("juguetes", "🧸", "Juguetes", [
     ["munecas", "Muñecas"],
     ["carritos", "Carritos"],
     ["peluches", "Peluches"],
