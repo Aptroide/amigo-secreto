@@ -26,64 +26,66 @@ export function CreateForm() {
 
   return (
     <form action={formAction} className="flex flex-col gap-6">
-      <section className="card flex flex-col gap-4">
-        <h2 className="text-2xl font-bold">1. El intercambio</h2>
-        <label className="flex flex-col gap-1">
-          <span className="font-semibold">Nombre del intercambio</span>
-          <input name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} required />
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="font-semibold">Precio máximo del regalo (en dólares)</span>
-          <div className="flex items-center gap-2">
-            <span className="text-xl font-bold">$</span>
-            <input
-              name="budgetUsd"
-              inputMode="decimal"
-              placeholder="Por ejemplo: 30"
-              value={budgetUsd}
-              onChange={(e) => setBudgetUsd(e.target.value)}
-              required
-            />
-          </div>
-        </label>
-        <label className="flex flex-col gap-1">
-          <span className="font-semibold">Fecha del intercambio (opcional)</span>
-          <input type="date" name="date" value={date} onChange={(e) => setDate(e.target.value)} />
-        </label>
-      </section>
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+        <section className="card flex flex-col gap-4">
+          <h2 className="text-2xl font-bold">1. El intercambio</h2>
+          <label className="flex flex-col gap-1">
+            <span className="font-semibold">Nombre del intercambio</span>
+            <input name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={60} required />
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-semibold">Precio máximo del regalo (en dólares)</span>
+            <div className="flex items-center gap-2">
+              <span className="text-xl font-bold">$</span>
+              <input
+                name="budgetUsd"
+                inputMode="decimal"
+                placeholder="Por ejemplo: 30"
+                value={budgetUsd}
+                onChange={(e) => setBudgetUsd(e.target.value)}
+                required
+              />
+            </div>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="font-semibold">Fecha del intercambio (opcional)</span>
+            <input type="date" name="date" value={date} onChange={(e) => setDate(e.target.value)} />
+          </label>
+        </section>
 
-      <section className="card flex flex-col gap-4">
-        <h2 className="text-2xl font-bold">2. ¿Quiénes participan?</h2>
-        <p>Escribe el nombre de cada persona, incluido tú. Mínimo 3.</p>
-        {names.map((n, i) => (
-          <div key={i} className="flex gap-2 items-center">
-            <span className="w-8 text-right font-bold">{i + 1}.</span>
-            <input
-              name="names"
-              aria-label={`Persona ${i + 1}`}
-              placeholder="Nombre"
-              value={n}
-              maxLength={40}
-              onChange={(e) => setNameAt(i, e.target.value)}
-            />
-            {names.length > 3 && (
-              <button
-                type="button"
-                className="btn btn-secondary"
-                aria-label={`Quitar persona ${i + 1}`}
-                onClick={() => removeNameAt(i)}
-              >
-                ✕
-              </button>
-            )}
-          </div>
-        ))}
-        {names.length < 50 && (
-          <button type="button" className="btn btn-secondary" onClick={() => setNames([...names, ""])}>
-            ➕ Agregar otra persona
-          </button>
-        )}
-      </section>
+        <section className="card flex flex-col gap-4">
+          <h2 className="text-2xl font-bold">2. ¿Quiénes participan?</h2>
+          <p>Escribe el nombre de cada persona, incluido tú. Mínimo 3.</p>
+          {names.map((n, i) => (
+            <div key={i} className="flex gap-2 items-center">
+              <span className="w-8 text-right font-bold">{i + 1}.</span>
+              <input
+                name="names"
+                aria-label={`Persona ${i + 1}`}
+                placeholder="Nombre"
+                value={n}
+                maxLength={40}
+                onChange={(e) => setNameAt(i, e.target.value)}
+              />
+              {names.length > 3 && (
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  aria-label={`Quitar persona ${i + 1}`}
+                  onClick={() => removeNameAt(i)}
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+          ))}
+          {names.length < 50 && (
+            <button type="button" className="btn btn-secondary" onClick={() => setNames([...names, ""])}>
+              ➕ Agregar otra persona
+            </button>
+          )}
+        </section>
+      </div>
 
       <section className="card flex flex-col gap-4">
         <h2 className="text-2xl font-bold">3. Parejas que no se pueden tocar (opcional)</h2>
@@ -141,7 +143,7 @@ export function CreateForm() {
         </p>
       )}
 
-      <button type="submit" className="btn btn-primary text-2xl py-4" disabled={pending}>
+      <button type="submit" className="btn btn-primary text-2xl py-4 w-full lg:w-auto lg:self-center lg:px-20" disabled={pending}>
         {pending ? "Sorteando…" : "🎲 Hacer el sorteo"}
       </button>
     </form>

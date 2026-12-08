@@ -12,66 +12,77 @@ body {
   line-height: 1.5;
 }
 
-input,
-textarea,
-select {
-  border: 2px solid #9ca3af;
-  border-radius: 0.6rem;
-  padding: 0.6rem 0.8rem;
-  background: #fff;
-  width: 100%;
+/* Base and component styles live in Tailwind layers so utility classes (w-6, h-6, …) win. */
+@layer base {
+  /* Text-like fields only: checkboxes and radios keep their own size. */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+  textarea,
+  select {
+    border: 2px solid #9ca3af;
+    border-radius: 0.6rem;
+    padding: 0.6rem 0.8rem;
+    background: #fff;
+    width: 100%;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus,
+  button:focus-visible,
+  a:focus-visible {
+    outline: 3px solid #b91c1c;
+    outline-offset: 2px;
+  }
 }
 
-input:focus,
-textarea:focus,
-select:focus,
-button:focus-visible,
-a:focus-visible {
-  outline: 3px solid #b91c1c;
-  outline-offset: 2px;
-}
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 3rem;
-  padding: 0.6rem 1.2rem;
-  border-radius: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  text-align: center;
-}
+  .btn-primary {
+    background: #b91c1c;
+    color: #fff;
+  }
 
-.btn-primary {
-  background: #b91c1c;
-  color: #fff;
-}
+  .btn-primary:hover {
+    background: #991b1b;
+  }
 
-.btn-primary:hover {
-  background: #991b1b;
-}
+  .btn-primary:disabled {
+    background: #9ca3af;
+    cursor: wait;
+  }
 
-.btn-primary:disabled {
-  background: #9ca3af;
-  cursor: wait;
-}
+  .btn-secondary {
+    background: #fff;
+    color: #1f2937;
+    border: 2px solid #1f2937;
+  }
 
-.btn-secondary {
-  background: #fff;
-  color: #1f2937;
-  border: 2px solid #1f2937;
-}
+  .btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
 
-.btn-whatsapp {
-  background: #15803d;
-  color: #fff;
-}
+  .btn-whatsapp {
+    background: #15803d;
+    color: #fff;
+  }
 
-.card {
-  background: #fff;
-  border-radius: 1rem;
-  padding: 1.25rem;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  .card {
+    background: #fff;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+  }
 }

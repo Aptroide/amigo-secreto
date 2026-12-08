@@ -43,7 +43,9 @@ async function Organizer({ params }: Pick<PageProps<"/o/[eventId]/[token]">, "pa
         <p>
           🔒 <strong>No lo compartas con nadie:</strong> desde aquí se pueden abrir los links de todos.
         </p>
-        <CopyButton path={`/o/${eventId}/${token}`} label="📋 Copiar mi link de organizador" />
+        <div className="flex flex-col md:items-center">
+          <CopyButton path={`/o/${eventId}/${token}`} label="📋 Copiar mi link de organizador" />
+        </div>
       </section>
 
       <section className="card flex flex-col gap-4">
@@ -55,9 +57,9 @@ async function Organizer({ params }: Pick<PageProps<"/o/[eventId]/[token]">, "pa
         <p className="font-semibold">
           Ya vieron su sorteo: {seenCount} de {view.participants.length}
         </p>
-        <ul className="flex flex-col gap-4">
+        <ul className="grid gap-4 md:grid-cols-2">
           {view.participants.map((p) => (
-            <li key={p.id} className="flex flex-col gap-2 border-t-2 border-gray-200 pt-4">
+            <li key={p.id} className="flex flex-col gap-2 rounded-xl border-2 border-gray-200 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="text-xl font-bold">{p.name}</span>
                 <span>{p.seen ? "✅ Ya lo vio" : "⏳ Todavía no lo vio"}</span>
@@ -67,7 +69,7 @@ async function Organizer({ params }: Pick<PageProps<"/o/[eventId]/[token]">, "pa
             </li>
           ))}
         </ul>
-        <a href={`/o/${eventId}/${token}`} className="btn btn-secondary">
+        <a href={`/o/${eventId}/${token}`} className="btn btn-secondary md:self-center md:px-12">
           🔄 Actualizar
         </a>
       </section>
