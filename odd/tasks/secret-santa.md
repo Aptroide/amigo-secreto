@@ -64,3 +64,4 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L22 (user, verbatim): "quita el (para nino) de jueguetes" → done in 1d51e44.
 - L23 (user, verbatim): "queiro que el texto de ejemplo que esta en el input de que te gustaria recibir, diga algo un poco mas descriptivo, tipo indicaciones de como suar las categorias o si queiren algo especifico poner un link o donde encontrarlo"
 - L24 (user, verbatim): "Lo que queda de esto, diria qu eel boton de Ver a quien le regalo debe ser un poco mejor descrito y que resalte mas, para que sepan que debn clickear ahi, ahora mismo no es tan intuitivo"
+- L25 (user, verbatim): "Pon esa tarjeta arriba, y la de precio maximo abajo. Tambine quita el texto en negro que pusiste de 'Toca el botón rojo de abajo para ver el nombre de la persona a la que le vas a dar el regalo.' o cambia el texto del boton, los dos son muy repetitivos ahora mismo"

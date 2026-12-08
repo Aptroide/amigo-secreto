@@ -33,12 +33,6 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
 
       <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
         <div className="flex flex-col gap-6">
-          <section className="card text-center flex flex-col gap-1">
-            <p className="text-lg">Precio máximo del regalo</p>
-            <p className="text-4xl font-extrabold">{formatUsd(view.budgetUsd)}</p>
-            {view.date && <p className="text-lg">📅 {formatDate(view.date)}</p>}
-          </section>
-
           {view.receiver ? (
             <section className="card reveal-pop border-4 border-red-700 text-center flex flex-col gap-3">
               <p className="text-xl">🎁 Le regalas a:</p>
@@ -66,15 +60,18 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
               <input type="hidden" name="eventId" value={eventId} />
               <input type="hidden" name="token" value={token} />
               <h2 className="text-3xl font-extrabold text-red-700">🎁 ¡Descubre a quién le regalas!</h2>
-              <p className="text-xl">
-                Toca el botón rojo de abajo para ver el nombre de la persona a la que le vas a dar el regalo.
-              </p>
               <p className="text-gray-700">👀 Antes, asegúrate de que nadie esté mirando tu pantalla.</p>
               <button type="submit" className="btn btn-primary btn-pulse text-2xl sm:text-3xl py-6">
                 👉 Toca aquí para ver a quién le regalas
               </button>
             </form>
           )}
+
+          <section className="card text-center flex flex-col gap-1">
+            <p className="text-lg">Precio máximo del regalo</p>
+            <p className="text-4xl font-extrabold">{formatUsd(view.budgetUsd)}</p>
+            {view.date && <p className="text-lg">📅 {formatDate(view.date)}</p>}
+          </section>
         </div>
 
         <section className="card flex flex-col gap-3">
