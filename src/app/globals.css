@@ -198,6 +198,21 @@ body {
 .sticker-float { animation: sticker-float 3s ease-in-out infinite alternate; }
 .sticker-bounce { animation: sticker-bounce 1.8s ease-in-out infinite; }
 .sticker-spin { animation: sticker-spin 9s linear infinite; }
+.sticker-dance { animation: sticker-dance 1.4s ease-in-out infinite; transform-origin: 50% 100%; }
+.sticker-drift { animation: sticker-float 6s ease-in-out infinite alternate; }
+.sticker-slowspin { animation: sticker-spin 40s linear infinite; }
+
+/* Large stickers straddling the card edges: only on very wide screens, where the side margins have room. */
+.sticker-big {
+  display: none;
+}
+
+@media (min-width: 1600px) {
+  .sticker-big {
+    display: block;
+  }
+}
+
 .sticker-ring { animation: sticker-ring 3s ease-in-out infinite; transform-origin: 50% 10%; }
 
 .stickers img:nth-child(even) {
@@ -247,6 +262,13 @@ main {
 @keyframes sticker-spin {
   from { rotate: var(--r); }
   to { rotate: calc(var(--r) + 360deg); }
+}
+
+@keyframes sticker-dance {
+  0%, 100% { rotate: var(--r); translate: 0 0; }
+  25% { rotate: calc(var(--r) - 12deg); translate: 0 -10px; }
+  50% { rotate: var(--r); translate: 0 0; }
+  75% { rotate: calc(var(--r) + 12deg); translate: 0 -10px; }
 }
 
 @keyframes sticker-ring {
