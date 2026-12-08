@@ -8,7 +8,7 @@ A simple family gift-exchange (Secret Santa) web app, designed for people who ar
 - **Gift ideas by category** (kitchen, books, plants…), never specific products or store links.
 - **Wishlist:** each person can write what they like; the person who gives to them sees it.
 - **Exclusions:** mark couples (or anyone) who must not get each other.
-- **The organizer never sees who got whom**, only who has already opened their link.
+- **The organizer page does not show who got whom**, only who has already opened their link. It does hold everyone's personal links, so keep the organizer link private.
 
 Stack: Next.js (App Router) + [Upstash Redis](https://upstash.com/) via the Vercel Marketplace.
 

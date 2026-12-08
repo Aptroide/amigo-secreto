@@ -40,6 +40,9 @@ async function Organizer({ params }: Pick<PageProps<"/o/[eventId]/[token]">, "pa
           Es tu página de organizador y la única forma de volver acá. Acá no se ve quién le regala a quién,
           así que vos también participás sin saber nada.
         </p>
+        <p>
+          🔒 <strong>No lo compartas con nadie:</strong> desde acá se pueden abrir los links de todos.
+        </p>
         <CopyButton path={`/o/${eventId}/${token}`} label="📋 Copiar mi link de organizador" />
       </section>
 
