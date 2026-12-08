@@ -143,6 +143,8 @@ describe("participant flow", () => {
     expect(await getParticipantView(store, eventId, "wrong")).toBeNull();
     expect(await getParticipantView(store, eventId, organizerToken)).toBeNull();
     expect(await revealReceiver(store, eventId, "wrong")).toBeNull();
+    expect(await revealReceiver(store, eventId, organizerToken)).toBeNull();
+    await expect(saveWishlist(store, eventId, organizerToken, "hola")).rejects.toThrow("Link no válido.");
     await expect(saveWishlist(store, eventId, "wrong", "hola")).rejects.toThrow("Link no válido.");
   });
 });

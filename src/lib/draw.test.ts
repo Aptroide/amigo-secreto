@@ -42,4 +42,17 @@ describe("draw", () => {
       "No se puede hacer el sorteo con estas exclusiones. Quitá alguna e intentá de nuevo.",
     );
   });
+
+  it("fails fast on an impossible large group instead of hanging", { timeout: 2000 }, () => {
+    const ids = Array.from({ length: 20 }, (_, i) => `p${i}`);
+    const exclusions = ids.slice(1).map((x): [string, string] => ["p0", x]);
+    expect(() => draw(ids, exclusions)).toThrow(DrawError);
+  });
+
+  it("finds the only possible draw in a tightly constrained group", () => {
+    // Allowed pairs force a single cycle: a->b->c->d->a (or its reverse).
+    const ids = ["a", "b", "c", "d"];
+    const exclusions: [string, string][] = [["a", "c"], ["b", "d"]];
+    for (let i = 0; i < 50; i++) checkValid(ids, draw(ids, exclusions));
+  });
 });
