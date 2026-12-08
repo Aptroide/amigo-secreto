@@ -26,6 +26,7 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - T5 [S8] Neutral Ecuadorian Spanish (tú, es-EC formatting) — inline — commit: d7fbd90 ✅
 - T6 [S9] Wishlist: selectable gift categories (emoji + title only) plus optional text; giver sees them — inline — commit: (this commit) ✅
 - T7 [S10] Responsive layout (wider container, multi-column on md/lg) + fix checkbox sizing — inline — commit: (this commit) ✅
+- T8 [S4,S9] Remove "Ideas de regalo"; category list: removed Algo rico/Recuerdos/Una experiencia, kept Hecho a mano, added Tecnología/Juguetes/Herramientas — inline — commit: (this commit) ✅
 
 ## Log
 
@@ -38,3 +39,5 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L7 (user, verbatim): "Primero, todo el texto debe estar en espanol neutro, como se usa en Ecuador"
 - L8 (user, verbatim): "Para tema de ver que regalo quere, podmeos agregar no solo texto plano a manera de lsita, si no tambien poder sellecionar categorias, Parecido a las ideas de Regalo que esta ahroa, pero solo con categorias"
 - L9 (user, verbatim): "Esta mal, No enteindo por que la interfaz esta coo para usarla solo desde un telefono celular. Podemos hacerla responsive? para arreglar cosas como estas" + screenshot. Root cause: global `input {width:100%}` also hit checkboxes and, unlayered, overrode Tailwind utilities.
+- L10 (user, verbatim): "Quitemos la secion de IDeas de regalo. Y revisa bien las cateogria sque pusiste, el tema de una experiencia o algo rico, recuerdos, no vienen a cuenta"
+- L11 (user decisions): "Hecho a mano" → "No, dejarla"; add → Tecnología, Juguetes (para niños), Herramientas.

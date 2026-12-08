@@ -152,7 +152,7 @@ describe("participant flow", () => {
 
   it("categories alone count as a wishlist for the organizer", async () => {
     const { eventId, organizerToken, org } = await setup();
-    await saveWishlist(store, eventId, org.participants[0].token, { text: "  ", categories: ["dulces"] });
+    await saveWishlist(store, eventId, org.participants[0].token, { text: "  ", categories: ["casa"] });
     const status = await getOrganizerView(store, eventId, organizerToken);
     expect(status?.participants[0].hasWishlist).toBe(true);
     expect(status?.participants[1].hasWishlist).toBe(false);

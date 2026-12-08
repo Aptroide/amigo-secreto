@@ -79,24 +79,6 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
           <WishlistForm eventId={eventId} token={token} initial={view.myWishlist} />
         </section>
       </div>
-
-      {view.receiver && (
-        <section className="card flex flex-col gap-3">
-          <h2 className="text-2xl font-bold">💡 Ideas de regalo</h2>
-          <p>Algunas ideas para no pasarte de {formatUsd(view.budgetUsd)}:</p>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {GIFT_CATEGORIES.map((c) => (
-              <li key={c.id} className="rounded-xl border-2 border-gray-200 p-3">
-                <p className="text-lg font-bold">
-                  {c.emoji} {c.title}
-                </p>
-                <p>{c.examples}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
     </>
   );
 }

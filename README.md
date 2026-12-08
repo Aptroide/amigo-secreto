@@ -5,7 +5,7 @@ A simple family gift-exchange (Secret Santa) web app, designed for people who ar
 - **No login.** The organizer creates the draw and gets one secret link per person to send by WhatsApp.
 - **Big text, one step at a time.** Each person opens their link and taps one button to see who they give a gift to.
 - **Price limit in US dollars**, shown to everyone.
-- **Gift ideas by category** (kitchen, books, plants…), never specific products or store links.
+- **Gift categories, not products:** wishes are picked from categories (kitchen, books, plants, technology…), never specific products or store links.
 - **Wishlist:** each person taps the gift categories they like (and can add a short note); the person who gives to them sees it.
 - **Exclusions:** mark couples (or anyone) who must not get each other.
 - **The organizer page does not show who got whom**, only who has already opened their link. It does hold everyone's personal links, so keep the organizer link private.
