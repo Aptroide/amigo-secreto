@@ -32,6 +32,7 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - T11 [S2] Illustrated SVG Christmas stickers (no Santa) in the page margins; content max 1200px; hidden on phones; 🎅 replaced by 🎄 — inline — commit: (this commit) ✅
 - T12 [S2] All cards use the soft pastel (white → #fef2f2) background of the reveal card instead of plain white — inline — commit: (this commit) ✅
 - T13 [S2] Cards use a solid pastel (#fef4f4) instead of a gradient, so tall cards look even — inline — commit: (this commit) ✅
+- T14 [S2] Sticker animations: faster and varied per sticker (spin: snowflake/star; bounce: gift/gingerbread/lollipop; ring: bell; sway: candy cane/stocking; float: ornament/holly/tree) — inline — commit: (this commit) ✅
 
 ## Log
 
@@ -52,3 +53,4 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L15 (user, verbatim): "por sticker me refiero a tipo imagene no siticker tipo emojis cutres"
 - L16 (user, verbatim): "Las tarjetas donde sale el conenido de fondo blanco no me gustan, el color pastel bajito que usa la tarjeta de Le regalas a, por ejemplo esta muhco mejor"
 - L17 (user, verbatim): "En la tarjeta grande de la lista de deseos no pongas degradado, se nota mucho que arriba esta blanco y abajo rojo, prefiero que el colo rse note inu   poco mas consistente"
+- L18 (user, verbatim): "Noto que los sticker se mueven de vez en cuando, haz que se muevan un poco mas seguido y con animacion distintas, que alguno bootne otros que giren (como el como de nieve o la estrella) cosas asi"

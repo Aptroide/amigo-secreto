@@ -191,12 +191,17 @@ body {
   rotate: var(--r);
   filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff)
     drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 8px rgb(0 0 0 / 0.22));
-  animation: sway 5s ease-in-out infinite alternate;
 }
 
-.stickers img:nth-child(odd) {
-  animation-duration: 6.5s;
-  animation-delay: -2s;
+/* Each sticker gets its own kind of motion; odd/even ones are desynchronized. */
+.sticker-sway { animation: sticker-sway 2.4s ease-in-out infinite alternate; }
+.sticker-float { animation: sticker-float 3s ease-in-out infinite alternate; }
+.sticker-bounce { animation: sticker-bounce 1.8s ease-in-out infinite; }
+.sticker-spin { animation: sticker-spin 9s linear infinite; }
+.sticker-ring { animation: sticker-ring 3s ease-in-out infinite; transform-origin: 50% 10%; }
+
+.stickers img:nth-child(even) {
+  animation-delay: -0.9s;
 }
 
 .sticker-wide {
@@ -221,9 +226,37 @@ main {
   z-index: 1;
 }
 
-@keyframes sway {
-  from { rotate: calc(var(--r) - 5deg); }
-  to { rotate: calc(var(--r) + 5deg); }
+@keyframes sticker-sway {
+  from { rotate: calc(var(--r) - 9deg); }
+  to { rotate: calc(var(--r) + 9deg); }
+}
+
+@keyframes sticker-float {
+  from { translate: 0 -8px; }
+  to { translate: 0 8px; }
+}
+
+@keyframes sticker-bounce {
+  0%, 100% { translate: 0 0; scale: 1 1; }
+  15% { translate: 0 0; scale: 1.08 0.9; }
+  45% { translate: 0 -22px; scale: 0.95 1.06; }
+  75% { translate: 0 0; scale: 1.06 0.94; }
+  85% { scale: 1 1; }
+}
+
+@keyframes sticker-spin {
+  from { rotate: var(--r); }
+  to { rotate: calc(var(--r) + 360deg); }
+}
+
+@keyframes sticker-ring {
+  0%, 40%, 100% { rotate: var(--r); }
+  5% { rotate: calc(var(--r) + 16deg); }
+  10% { rotate: calc(var(--r) - 14deg); }
+  15% { rotate: calc(var(--r) + 11deg); }
+  20% { rotate: calc(var(--r) - 8deg); }
+  25% { rotate: calc(var(--r) + 5deg); }
+  30% { rotate: calc(var(--r) - 2deg); }
 }
 
 @keyframes twinkle {
