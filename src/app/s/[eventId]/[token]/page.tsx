@@ -60,7 +60,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
               <input type="hidden" name="eventId" value={eventId} />
               <input type="hidden" name="token" value={token} />
               <h2 className="text-3xl font-extrabold text-red-700">🎁 ¡Descubre a quién le regalas!</h2>
-              <p className="text-gray-700">👀 Antes, asegúrate de que nadie esté mirando tu pantalla.</p>
+              <p className="text-gray-700">Antes, asegúrate de que nadie esté mirando tu pantalla.</p>
               <button type="submit" className="btn btn-primary btn-pulse text-2xl sm:text-3xl py-6">
                 👉 Toca aquí para ver a quién le regalas
               </button>
