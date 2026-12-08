@@ -34,6 +34,7 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - T13 [S2] Cards use a solid pastel (#fef4f4) instead of a gradient, so tall cards look even — inline — commit: (this commit) ✅
 - T14 [S2] Sticker animations: faster and varied per sticker (spin: snowflake/star; bounce: gift/gingerbread/lollipop; ring: bell; sway: candy cane/stocking; float: ornament/holly/tree) — inline — commit: (this commit) ✅
 - T15 [S2] Tree gets a livelier dance animation; 3 big stickers (ornament, gift, star) straddle the card edges, half hidden, on screens ≥1600px — inline — commit: (this commit) ✅
+- T16 [S2] Removed small duplicates of the big stickers (ornament, gift, star); big ones scattered irregularly behind the content (≥1024px), none in the header band — inline — commit: (this commit) ✅
 
 ## Log
 
@@ -56,3 +57,4 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L17 (user, verbatim): "En la tarjeta grande de la lista de deseos no pongas degradado, se nota mucho que arriba esta blanco y abajo rojo, prefiero que el colo rse note inu   poco mas consistente"
 - L18 (user, verbatim): "Noto que los sticker se mueven de vez en cuando, haz que se muevan un poco mas seguido y con animacion distintas, que alguno bootne otros que giren (como el como de nieve o la estrella) cosas asi"
 - L19 (user, verbatim): "me gusta, pero veo que el arbol no se mueve mucho, dal euna animacion un poc mas movida. Tambine, no se si poidmeos agregar algun sticker en el fondo un poco mas grande que quede de fondo medio tapado entre las tarjetas"
+- L20 (user, verbatim): "los que hiciste grandes quitalos de ser pequenos. Y muevelos un poc mas randomizados por el fondo, el unico detalle sera que los sticker rojos no este arriba por que tapoarian el texto en rojo del titulo, de momento ese seria unico limite"

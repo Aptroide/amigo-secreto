@@ -18,17 +18,14 @@ const SNOWFLAKES = Array.from({ length: 18 }, (_, i) => ({
 
 // Illustrated stickers (public/stickers) scattered along both sides. `wide` ones only show on large screens.
 const STICKERS = [
-  // Big stickers first (painted underneath). Centered on the left/right edge of the cards (content column is
-  // 1200px wide with 40px padding, so card edges sit at 50% ± 560px): half peeks out, half hides behind.
-  { src: "ornament", anim: "drift", left: "calc(50% - 560px - 130px)", top: "46%", size: 260, rotate: -12, big: true },
-  { src: "gift", anim: "drift", left: "calc(50% + 560px - 115px)", top: "24%", size: 230, rotate: 10, big: true },
-  { src: "star", anim: "slowspin", left: "calc(50% + 560px - 120px)", top: "68%", size: 240, rotate: 8, big: true },
+  // Big stickers first (painted underneath), scattered irregularly behind the content.
+  // None sit in the header band: red ones would hide the red page title, any of them would clutter it.
+  { src: "star", anim: "slowspin", left: "74%", top: "55%", size: 200, rotate: 8, big: true },
+  { src: "ornament", anim: "drift", left: "15%", top: "66%", size: 260, rotate: -12, big: true },
+  { src: "gift", anim: "drift", left: "56%", top: "76%", size: 230, rotate: 10, big: true },
   { src: "candy-cane", anim: "sway", left: "2%", top: "12%", size: 90, rotate: -14 },
-  { src: "ornament", anim: "float", left: "91%", top: "9%", size: 84, rotate: 10 },
   { src: "gingerbread", anim: "bounce", left: "3%", top: "44%", size: 96, rotate: 8, wide: true },
   { src: "holly", anim: "float", left: "90%", top: "36%", size: 92, rotate: -8, wide: true },
-  { src: "gift", anim: "bounce", left: "4%", top: "76%", size: 88, rotate: -6 },
-  { src: "star", anim: "spin", left: "92%", top: "64%", size: 72, rotate: 14, wide: true },
   { src: "lollipop", anim: "bounce", left: "89%", top: "86%", size: 84, rotate: 12 },
   { src: "bell", anim: "ring", left: "7%", top: "28%", size: 64, rotate: 16, wide: true },
   { src: "stocking", anim: "sway", left: "86%", top: "22%", size: 70, rotate: -12, wide: true },

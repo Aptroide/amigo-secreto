@@ -202,12 +202,12 @@ body {
 .sticker-drift { animation: sticker-float 6s ease-in-out infinite alternate; }
 .sticker-slowspin { animation: sticker-spin 40s linear infinite; }
 
-/* Large stickers straddling the card edges: only on very wide screens, where the side margins have room. */
+/* Large stickers scattered behind the content: only on wide screens. */
 .sticker-big {
   display: none;
 }
 
-@media (min-width: 1600px) {
+@media (min-width: 1024px) {
   .sticker-big {
     display: block;
   }
