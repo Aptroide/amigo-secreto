@@ -104,11 +104,11 @@ body {
     color: #fff;
   }
 
-  /* Soft pastel card (white fading to a light blush) with a candy-cane stripe on top. */
+  /* Soft solid pastel card (light blush) with a candy-cane stripe on top. */
   .card {
     position: relative;
     overflow: hidden;
-    background: linear-gradient(to bottom, #fff, #fef2f2);
+    background: #fef4f4;
     border-radius: 1rem;
     padding: calc(1.25rem + 8px) 1.25rem 1.25rem;
     box-shadow: 0 4px 14px rgb(127 29 29 / 0.1);
