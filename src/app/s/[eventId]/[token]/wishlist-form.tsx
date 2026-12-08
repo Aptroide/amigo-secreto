@@ -31,16 +31,28 @@ export function WishlistForm({ eventId, token, initial }: { eventId: string; tok
       <input type="hidden" name="eventId" value={eventId} />
       <input type="hidden" name="token" value={token} />
 
+      <label className="flex flex-col gap-1">
+        <span className="text-lg font-semibold">¿Qué te gustaría recibir?</span>
+        <textarea
+          name="wishlist"
+          rows={5}
+          maxLength={500}
+          placeholder="Por ejemplo: una bufanda azul, un libro de cocina, algo para el jardín. Talla M."
+          value={text}
+          onChange={(e) => { setText(e.target.value); setDirty(true); }}
+        />
+      </label>
+
       <fieldset className="flex flex-col gap-2">
-        <legend className="font-semibold mb-2">Toca las cosas que te gustan (puedes elegir varias):</legend>
-        <div className="grid gap-2 sm:grid-cols-2">
+        <legend className="mb-2 text-base text-gray-700">También puedes tocar algunas categorías (opcional):</legend>
+        <div className="flex flex-wrap gap-2">
           {GIFT_CATEGORIES.map((c) => {
             const checked = categories.includes(c.id);
             return (
               <label
                 key={c.id}
-                className={`flex items-center gap-3 rounded-xl border-2 p-3 cursor-pointer text-lg font-semibold ${
-                  checked ? "border-red-700 bg-red-50" : "border-gray-300 bg-white"
+                className={`inline-flex items-center gap-2 rounded-full border-2 px-3 py-1.5 cursor-pointer text-base ${
+                  checked ? "border-red-700 bg-red-50 font-semibold" : "border-gray-300 bg-white"
                 }`}
               >
                 <input
@@ -49,7 +61,7 @@ export function WishlistForm({ eventId, token, initial }: { eventId: string; tok
                   value={c.id}
                   checked={checked}
                   onChange={() => toggle(c.id)}
-                  className="h-6 w-6 shrink-0 accent-red-700"
+                  className="h-5 w-5 shrink-0 accent-red-700"
                 />
                 <span>
                   {c.emoji} {c.title}
@@ -59,18 +71,6 @@ export function WishlistForm({ eventId, token, initial }: { eventId: string; tok
           })}
         </div>
       </fieldset>
-
-      <label className="flex flex-col gap-1">
-        <span className="font-semibold">¿Algo más? (opcional)</span>
-        <textarea
-          name="wishlist"
-          rows={3}
-          maxLength={500}
-          placeholder="Por ejemplo: me gusta el color azul. Talla M."
-          value={text}
-          onChange={(e) => { setText(e.target.value); setDirty(true); }}
-        />
-      </label>
 
       <button type="submit" className="btn btn-primary" disabled={pending}>
         {pending ? "Guardando…" : "💾 Guardar mi lista"}

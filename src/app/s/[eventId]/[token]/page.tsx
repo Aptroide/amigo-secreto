@@ -46,18 +46,18 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
               <p>🤫 Es un secreto: no se lo cuentes a nadie.</p>
               <div className="text-left bg-amber-50 rounded-xl p-4">
                 <p className="font-bold">📝 Lo que le gustaría a {view.receiver.name}:</p>
+                {view.receiver.wishlist.text && <p className="whitespace-pre-wrap text-lg">{view.receiver.wishlist.text}</p>}
                 {view.receiver.wishlist.categories.length > 0 && (
                   <ul className="flex flex-wrap gap-2 my-2">
                     {GIFT_CATEGORIES.filter((c) => view.receiver!.wishlist.categories.includes(c.id)).map((c) => (
-                      <li key={c.id} className="rounded-full border-2 border-red-700 bg-white px-3 py-1 text-lg font-semibold">
+                      <li key={c.id} className="rounded-full border-2 border-red-700 bg-white px-3 py-1 text-base">
                         {c.emoji} {c.title}
                       </li>
                     ))}
                   </ul>
                 )}
-                {view.receiver.wishlist.text && <p className="whitespace-pre-wrap">{view.receiver.wishlist.text}</p>}
                 {!view.receiver.wishlist.text && view.receiver.wishlist.categories.length === 0 && (
-                  <p>Todavía no eligió nada. Puedes volver a abrir este link más adelante para ver si agregó algo.</p>
+                  <p>Todavía no escribió nada. Puedes volver a abrir este link más adelante para ver si agregó algo.</p>
                 )}
               </div>
             </section>
