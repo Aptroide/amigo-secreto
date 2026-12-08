@@ -6,7 +6,7 @@ export default function Home() {
       <header className="text-center flex flex-col gap-2">
         <h1 className="text-4xl font-extrabold">🎁 Amigo Invisible</h1>
         <p className="text-lg">
-          Armá el sorteo de la familia en un minuto. Nadie necesita registrarse: cada persona recibe su
+          Arma el sorteo de la familia en un minuto. Nadie necesita registrarse: cada persona recibe su
           propio link por WhatsApp y ahí ve a quién le regala.
         </p>
       </header>

@@ -39,7 +39,7 @@ describe("draw", () => {
     ];
     expect(() => draw(ids, exclusions)).toThrow(DrawError);
     expect(() => draw(ids, exclusions)).toThrow(
-      "No se puede hacer el sorteo con estas exclusiones. Quitá alguna e intentá de nuevo.",
+      "No se puede hacer el sorteo con estas exclusiones. Quita alguna e inténtalo de nuevo.",
     );
   });
 

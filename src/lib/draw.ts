@@ -45,7 +45,7 @@ export function draw(ids: string[], exclusions: [string, string][]): Record<stri
 
   for (const giver of shuffle(ids)) {
     if (!augment(giver, new Set())) {
-      throw new DrawError("No se puede hacer el sorteo con estas exclusiones. Quitá alguna e intentá de nuevo.");
+      throw new DrawError("No se puede hacer el sorteo con estas exclusiones. Quita alguna e inténtalo de nuevo.");
     }
   }
   const result: Record<string, string> = {};

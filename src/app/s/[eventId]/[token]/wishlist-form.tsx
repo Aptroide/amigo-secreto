@@ -16,7 +16,7 @@ export function WishlistForm({ eventId, token, initial }: { eventId: string; tok
         name="wishlist"
         rows={4}
         maxLength={500}
-        placeholder="Por ejemplo: me gustan las plantas y el chocolate. Talle M."
+        placeholder="Por ejemplo: me gustan las plantas y el chocolate. Talla M."
         value={text}
         onChange={(e) => { setText(e.target.value); setDirty(true); }}
       />

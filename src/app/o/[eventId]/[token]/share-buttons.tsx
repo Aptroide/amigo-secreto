@@ -25,7 +25,7 @@ export function ShareButtons({ path, name, eventName }: { path: string; name: st
   const openWhatsApp = () => {
     const message =
       `¡Hola ${name}! 🎁 Ya hicimos el sorteo del amigo invisible "${eventName}".\n\n` +
-      `Tocá este link para ver a quién le regalás. Es solo para vos, no se lo pases a nadie:\n${absolute(path)}`;
+      `Toca este link para ver a quién le regalas. Es solo para ti, no se lo pases a nadie:\n${absolute(path)}`;
     window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener");
   };
   return (

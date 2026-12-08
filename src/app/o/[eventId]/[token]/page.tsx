@@ -19,7 +19,7 @@ async function Organizer({ params }: Pick<PageProps<"/o/[eventId]/[token]">, "pa
   const { eventId, token } = await params;
   const view = await getOrganizerView(getStore(), eventId, token);
   if (!view) {
-    return <p className="card text-xl">😕 Este link no funciona. Revisá que esté completo.</p>;
+    return <p className="card text-xl">😕 Este link no funciona. Revisa que esté completo.</p>;
   }
   const seenCount = view.participants.filter((p) => p.seen).length;
 
@@ -35,19 +35,19 @@ async function Organizer({ params }: Pick<PageProps<"/o/[eventId]/[token]">, "pa
       </header>
 
       <section className="card border-2 border-amber-500 flex flex-col gap-3">
-        <h2 className="text-xl font-bold">⭐ Guardá este link</h2>
+        <h2 className="text-xl font-bold">⭐ Guarda este link</h2>
         <p>
-          Es tu página de organizador y la única forma de volver acá. Acá no se ve quién le regala a quién,
-          así que vos también participás sin saber nada.
+          Es tu página de organizador y la única forma de volver aquí. Aquí no se ve quién le regala a quién,
+          así que tú también participas sin saber nada.
         </p>
         <p>
-          🔒 <strong>No lo compartas con nadie:</strong> desde acá se pueden abrir los links de todos.
+          🔒 <strong>No lo compartas con nadie:</strong> desde aquí se pueden abrir los links de todos.
         </p>
         <CopyButton path={`/o/${eventId}/${token}`} label="📋 Copiar mi link de organizador" />
       </section>
 
       <section className="card flex flex-col gap-4">
-        <h2 className="text-2xl font-bold">Mandale a cada persona su link</h2>
+        <h2 className="text-2xl font-bold">Envíale a cada persona su link</h2>
         <p>
           Cada link es personal. <strong>No abras los links de los demás</strong>, porque vas a ver a quién le
           regalan.

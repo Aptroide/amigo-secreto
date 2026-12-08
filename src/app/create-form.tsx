@@ -35,7 +35,7 @@ export function CreateForm() {
         <label className="flex flex-col gap-1">
           <span className="font-semibold">Precio máximo del regalo (en dólares)</span>
           <div className="flex items-center gap-2">
-            <span className="text-xl font-bold">US$</span>
+            <span className="text-xl font-bold">$</span>
             <input
               name="budgetUsd"
               inputMode="decimal"
@@ -54,7 +54,7 @@ export function CreateForm() {
 
       <section className="card flex flex-col gap-4">
         <h2 className="text-2xl font-bold">2. ¿Quiénes participan?</h2>
-        <p>Escribí el nombre de cada persona, incluido vos. Mínimo 3.</p>
+        <p>Escribe el nombre de cada persona, incluido tú. Mínimo 3.</p>
         {names.map((n, i) => (
           <div key={i} className="flex gap-2 items-center">
             <span className="w-8 text-right font-bold">{i + 1}.</span>
@@ -87,7 +87,7 @@ export function CreateForm() {
 
       <section className="card flex flex-col gap-4">
         <h2 className="text-2xl font-bold">3. Parejas que no se pueden tocar (opcional)</h2>
-        <p>Si dos personas no deberían regalarse entre sí (por ejemplo, una pareja), marcalas acá.</p>
+        <p>Si dos personas no deberían regalarse entre sí (por ejemplo, una pareja), márcalas aquí.</p>
         {exclusions.map(([a, b], i) => (
           <div key={i} className="flex flex-wrap gap-2 items-center">
             <input type="hidden" name="excludedA" value={nameAt(a)} />
@@ -98,7 +98,7 @@ export function CreateForm() {
               onChange={(e) => setExclusionAt(i, 0, Number(e.target.value))}
               className="flex-1"
             >
-              <option value={-1}>Elegí una persona</option>
+              <option value={-1}>Elige una persona</option>
               {filledRows.map((r) => (
                 <option key={r.i} value={r.i}>{r.name}</option>
               ))}
@@ -110,7 +110,7 @@ export function CreateForm() {
               onChange={(e) => setExclusionAt(i, 1, Number(e.target.value))}
               className="flex-1"
             >
-              <option value={-1}>Elegí otra persona</option>
+              <option value={-1}>Elige otra persona</option>
               {filledRows.filter((r) => r.i !== a).map((r) => (
                 <option key={r.i} value={r.i}>{r.name}</option>
               ))}

@@ -31,20 +31,20 @@ async function setup() {
 
 describe("createEvent validation", () => {
   const cases: [string, Partial<typeof baseInput>, string][] = [
-    ["empty name", { name: "  " }, "Poné un nombre para el intercambio."],
+    ["empty name", { name: "  " }, "Escribe un nombre para el intercambio."],
     ["zero budget", { budgetUsd: 0 }, "El precio máximo tiene que ser un número mayor a 0."],
     ["NaN budget", { budgetUsd: Number.NaN }, "El precio máximo tiene que ser un número mayor a 0."],
     ["too few people", { names: ["Ana", "Beto"], exclusions: [] }, "Se necesitan al menos 3 personas."],
-    ["duplicate names", { names: ["Ana", "ana ", "Carla"], exclusions: [] }, "Hay nombres repetidos: Ana. Agregá un apellido o apodo para distinguirlos."],
+    ["duplicate names", { names: ["Ana", "ana ", "Carla"], exclusions: [] }, "Hay nombres repetidos: Ana. Agrega un apellido o apodo para distinguirlos."],
     ["exclusion with unknown name", { exclusions: [["Ana", "Zoe"]] }, "La exclusión usa un nombre que no está en la lista: Zoe."],
-    ["incomplete exclusion", { exclusions: [["Ana", ""]] }, "Elegí las dos personas de cada pareja, o quitá esa pareja."],
+    ["incomplete exclusion", { exclusions: [["Ana", ""]] }, "Elige las dos personas de cada pareja, o quita esa pareja."],
     ["exclusion with same person", { exclusions: [["Ana", "Ana"]] }, "Una exclusión tiene que tener dos personas distintas."],
     ["bad date", { date: "24/12/2026" }, "La fecha no es válida."],
     ["budget over 10000", { budgetUsd: 10001 }, "El precio máximo no puede pasar de 10000 dólares."],
     ["event name over 60 chars", { name: "x".repeat(61) }, "El nombre del intercambio puede tener hasta 60 letras."],
     ["person name over 40 chars", { names: ["Ana", "Beto", "y".repeat(41)], exclusions: [] }, "Cada nombre puede tener hasta 40 letras."],
     ["more than 50 people", { names: Array.from({ length: 51 }, (_, i) => `P${i}`), exclusions: [] }, "Se pueden anotar hasta 50 personas."],
-    ["impossible exclusions", { names: ["Ana", "Beto", "Carla"], exclusions: [["Ana", "Beto"], ["Ana", "Carla"]] }, "No se puede hacer el sorteo con estas exclusiones. Quitá alguna e intentá de nuevo."],
+    ["impossible exclusions", { names: ["Ana", "Beto", "Carla"], exclusions: [["Ana", "Beto"], ["Ana", "Carla"]] }, "No se puede hacer el sorteo con estas exclusiones. Quita alguna e inténtalo de nuevo."],
   ];
   for (const [label, override, message] of cases) {
     it(`rejects ${label} and stores nothing`, async () => {

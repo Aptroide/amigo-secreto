@@ -21,7 +21,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
   const { eventId, token } = await params;
   const view = await getParticipantView(getStore(), eventId, token);
   if (!view) {
-    return <p className="card text-xl">😕 Este link no funciona. Pedile a quien organizó que te lo mande de nuevo.</p>;
+    return <p className="card text-xl">😕 Este link no funciona. Pídele a quien organizó que te lo envíe de nuevo.</p>;
   }
 
   return (
@@ -39,7 +39,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
 
       {view.receiver ? (
         <section className="card border-4 border-red-700 text-center flex flex-col gap-3">
-          <p className="text-xl">Le regalás a:</p>
+          <p className="text-xl">Le regalas a:</p>
           <p className="text-5xl font-extrabold text-red-700">{view.receiver.name}</p>
           <p>🤫 Es un secreto: no se lo cuentes a nadie.</p>
           <div className="text-left bg-amber-50 rounded-xl p-4">
@@ -47,7 +47,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
             {view.receiver.wishlist ? (
               <p className="whitespace-pre-wrap">{view.receiver.wishlist}</p>
             ) : (
-              <p>Todavía no escribió nada. Podés volver a abrir este link más adelante para ver si agregó algo.</p>
+              <p>Todavía no escribió nada. Puedes volver a abrir este link más adelante para ver si agregó algo.</p>
             )}
           </div>
         </section>
@@ -55,7 +55,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
         <form action={revealAction} className="card text-center flex flex-col gap-3">
           <input type="hidden" name="eventId" value={eventId} />
           <input type="hidden" name="token" value={token} />
-          <p className="text-xl">Asegurate de que nadie esté mirando tu pantalla 👀</p>
+          <p className="text-xl">Asegúrate de que nadie esté mirando tu pantalla 👀</p>
           <button type="submit" className="btn btn-primary text-2xl py-5">
             🎁 Ver a quién le regalo
           </button>
@@ -82,7 +82,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
       <section className="card flex flex-col gap-3">
         <h2 className="text-2xl font-bold">🎀 Tu lista de deseos</h2>
         <p>
-          Contale a quien te regala qué te gusta: un color, tu talle, un hobby o algo que necesites. Solo lo ve
+          Cuéntale a quien te regala qué te gusta: un color, tu talla, un hobby o algo que necesites. Solo lo ve
           esa persona.
         </p>
         <WishlistForm eventId={eventId} token={token} initial={view.myWishlist} />

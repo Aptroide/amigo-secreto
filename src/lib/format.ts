@@ -1,4 +1,4 @@
-const usd = new Intl.NumberFormat("es-AR", {
+const usd = new Intl.NumberFormat("es-EC", {
   style: "currency",
   currency: "USD",
   minimumFractionDigits: 0,
@@ -8,4 +8,4 @@ const usd = new Intl.NumberFormat("es-AR", {
 export const formatUsd = (amount: number) => usd.format(amount);
 
 export const formatDate = (isoDate: string) =>
-  new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("es-AR", { timeZone: "UTC", dateStyle: "full" });
+  new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("es-EC", { timeZone: "UTC", dateStyle: "full" });

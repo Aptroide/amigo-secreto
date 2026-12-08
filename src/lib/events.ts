@@ -52,7 +52,7 @@ export async function createEvent(
   input: CreateEventInput,
 ): Promise<{ eventId: string; organizerToken: string }> {
   const name = input.name.trim();
-  if (!name) throw new ValidationError("Poné un nombre para el intercambio.");
+  if (!name) throw new ValidationError("Escribe un nombre para el intercambio.");
   if (name.length > LIMITS.eventName)
     throw new ValidationError(`El nombre del intercambio puede tener hasta ${LIMITS.eventName} letras.`);
 
@@ -84,12 +84,12 @@ export async function createEvent(
   });
   if (repeated.length)
     throw new ValidationError(
-      `Hay nombres repetidos: ${repeated.join(", ")}. Agregá un apellido o apodo para distinguirlos.`,
+      `Hay nombres repetidos: ${repeated.join(", ")}. Agrega un apellido o apodo para distinguirlos.`,
     );
 
   const exclusionIds: [string, string][] = input.exclusions.map(([a, b]) => {
     if (!a.trim() || !b.trim())
-      throw new ValidationError("Elegí las dos personas de cada pareja, o quitá esa pareja.");
+      throw new ValidationError("Elige las dos personas de cada pareja, o quita esa pareja.");
     for (const n of [a, b]) {
       if (!idByKey.has(nameKey(n)))
         throw new ValidationError(`La exclusión usa un nombre que no está en la lista: ${n.trim()}.`);
