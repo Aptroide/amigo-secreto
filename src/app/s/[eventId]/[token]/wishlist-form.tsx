@@ -35,9 +35,15 @@ export function WishlistForm({ eventId, token, initial }: { eventId: string; tok
         <span className="text-lg font-semibold">¿Qué te gustaría recibir?</span>
         <textarea
           name="wishlist"
-          rows={5}
+          rows={6}
+          className="max-sm:h-80"
           maxLength={500}
-          placeholder="Por ejemplo: una bufanda azul, un libro de cocina, algo para el jardín. Talla M."
+          placeholder={
+            "Escribe lo que te gustaría. Por ejemplo:\n" +
+            "• Una bufanda azul, talla M\n" +
+            "• Algo específico: pega el link o di dónde lo venden\n" +
+            "Abajo también puedes elegir categorías."
+          }
           value={text}
           onChange={(e) => { setText(e.target.value); setDirty(true); }}
         />
