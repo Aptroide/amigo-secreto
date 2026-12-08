@@ -28,6 +28,7 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - T7 [S10] Responsive layout (wider container, multi-column on md/lg) + fix checkbox sizing — inline — commit: (this commit) ✅
 - T8 [S4,S9] Remove "Ideas de regalo"; category list: removed Algo rico/Recuerdos/Una experiencia, kept Hecho a mano, added Tecnología/Juguetes/Herramientas — inline — commit: (this commit) ✅
 - T9 [S9] Wishlist text is primary ("¿Qué te gustaría recibir?"), categories become small optional chips; giver sees text first — inline — commit: (this commit) ✅
+- T10 [S2] Christmas theme on all screens: twinkling light garland, gentle snow (off with reduced motion), candy-cane card stripes, red/green headings, raised buttons, reveal animation — inline — commit: (this commit) ✅
 
 ## Log
 
@@ -43,3 +44,4 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L10 (user, verbatim): "Quitemos la secion de IDeas de regalo. Y revisa bien las cateogria sque pusiste, el tema de una experiencia o algo rico, recuerdos, no vienen a cuenta"
 - L11 (user decisions): "Hecho a mano" → "No, dejarla"; add → Tecnología, Juguetes (para niños), Herramientas.
 - L12 (user, verbatim): "Si, quiero que la lista sea lo principal, y que las categorias sean un exra, asi que las tajetas de las categorias hazlas mas peuqenas"
+- L13 (user, verbatim): "Si, quiero el tema mas navideno, o veo muy sobrio y sin vida, en todas las pantlaas"

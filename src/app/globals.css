@@ -6,7 +6,13 @@ html {
 }
 
 body {
-  background: #fdf8f3;
+  /* Warm cream with a faint snow-dot pattern. */
+  background-color: #fbf4e8;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 0.9) 1.5px, transparent 2px),
+    radial-gradient(circle, rgb(21 128 61 / 0.07) 1.5px, transparent 2px);
+  background-size: 44px 44px, 70px 70px;
+  background-position: 0 0, 22px 30px;
   color: #1f2937;
   font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   line-height: 1.5;
@@ -23,6 +29,14 @@ body {
     padding: 0.6rem 0.8rem;
     background: #fff;
     width: 100%;
+  }
+
+  h1 {
+    color: #b91c1c;
+  }
+
+  h2 {
+    color: #166534;
   }
 
   input:focus,
@@ -50,23 +64,34 @@ body {
   }
 
   .btn-primary {
-    background: #b91c1c;
+    background: linear-gradient(#d32f2f, #b91c1c);
     color: #fff;
+    box-shadow: 0 4px 0 #7f1d1d;
   }
 
   .btn-primary:hover {
-    background: #991b1b;
+    background: linear-gradient(#c62828, #991b1b);
+  }
+
+  .btn-primary:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #7f1d1d;
   }
 
   .btn-primary:disabled {
     background: #9ca3af;
+    box-shadow: none;
     cursor: wait;
   }
 
   .btn-secondary {
     background: #fff;
-    color: #1f2937;
-    border: 2px solid #1f2937;
+    color: #166534;
+    border: 2px solid #166534;
+  }
+
+  .btn-secondary:hover {
+    background: #f0fdf4;
   }
 
   .btn-secondary:disabled {
@@ -79,10 +104,99 @@ body {
     color: #fff;
   }
 
+  /* White card with a candy-cane stripe on top. */
   .card {
+    position: relative;
+    overflow: hidden;
     background: #fff;
     border-radius: 1rem;
-    padding: 1.25rem;
-    box-shadow: 0 1px 4px rgb(0 0 0 / 0.08);
+    padding: calc(1.25rem + 8px) 1.25rem 1.25rem;
+    box-shadow: 0 4px 14px rgb(127 29 29 / 0.1);
   }
+
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #c62828 0 12px,
+      #fff 12px 24px,
+      #15803d 24px 36px,
+      #fff 36px 48px
+    );
+  }
+
+  .reveal-pop {
+    animation: reveal-pop 0.6s ease-out;
+  }
+}
+
+/* String of Christmas lights across the top of every page. */
+.garland {
+  display: flex;
+  justify-content: center;
+  gap: 1.8rem;
+  overflow: hidden;
+  height: 2.2rem;
+  padding: 0 0.5rem;
+  background: linear-gradient(#14532d, #166534);
+  border-bottom: 3px solid #ca8a04;
+}
+
+.garland span {
+  flex-shrink: 0;
+  width: 0.7rem;
+  height: 1rem;
+  margin-top: 0.9rem;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  animation: twinkle 1.6s ease-in-out infinite alternate;
+}
+
+.garland span:nth-child(4n + 1) { background: #ef4444; box-shadow: 0 0 10px #ef4444; }
+.garland span:nth-child(4n + 2) { background: #facc15; box-shadow: 0 0 10px #facc15; animation-delay: 0.4s; }
+.garland span:nth-child(4n + 3) { background: #60a5fa; box-shadow: 0 0 10px #60a5fa; animation-delay: 0.8s; }
+.garland span:nth-child(4n + 4) { background: #4ade80; box-shadow: 0 0 10px #4ade80; animation-delay: 1.2s; }
+
+/* Gentle falling snow behind the content. */
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.snow span {
+  position: absolute;
+  top: -2rem;
+  color: #93c5fd;
+  opacity: 0.8;
+  animation: snowfall linear infinite;
+}
+
+main {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.35; }
+}
+
+@keyframes snowfall {
+  to { transform: translateY(110vh) rotate(180deg); }
+}
+
+@keyframes reveal-pop {
+  0% { transform: scale(0.85); opacity: 0; }
+  70% { transform: scale(1.03); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snow { display: none; }
+  .garland span, .reveal-pop { animation: none; }
 }

@@ -26,7 +26,7 @@ async function Organizer({ params }: Pick<PageProps<"/o/[eventId]/[token]">, "pa
   return (
     <>
       <header className="text-center flex flex-col gap-1">
-        <h1 className="text-3xl font-extrabold">🎉 ¡Sorteo listo!</h1>
+        <h1 className="text-4xl font-extrabold">🎄 ¡Sorteo listo! 🎉</h1>
         <p className="text-xl font-semibold">{view.eventName}</p>
         <p>
           Precio máximo: <strong>{formatUsd(view.budgetUsd)}</strong>

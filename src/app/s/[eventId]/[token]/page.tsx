@@ -27,7 +27,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
   return (
     <>
       <header className="text-center flex flex-col gap-1">
-        <h1 className="text-3xl font-extrabold">¡Hola, {view.myName}! 👋</h1>
+        <h1 className="text-4xl font-extrabold">¡Hola, {view.myName}! 🎅</h1>
         <p className="text-xl">{view.eventName}</p>
       </header>
 
@@ -40,8 +40,8 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
           </section>
 
           {view.receiver ? (
-            <section className="card border-4 border-red-700 text-center flex flex-col gap-3">
-              <p className="text-xl">Le regalas a:</p>
+            <section className="card reveal-pop border-4 border-red-700 bg-gradient-to-b from-white to-red-50 text-center flex flex-col gap-3">
+              <p className="text-xl">🎁 Le regalas a:</p>
               <p className="text-5xl font-extrabold text-red-700">{view.receiver.name}</p>
               <p>🤫 Es un secreto: no se lo cuentes a nadie.</p>
               <div className="text-left bg-amber-50 rounded-xl p-4">
