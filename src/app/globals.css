@@ -133,6 +133,29 @@ body {
   }
 }
 
+/* Wishlist category accordions: hide the default marker, rotate our arrow when open. */
+.wish-category > summary {
+  list-style: none;
+}
+
+.wish-category > summary::-webkit-details-marker {
+  display: none;
+}
+
+.wish-category[open] .wish-arrow {
+  rotate: 90deg;
+}
+
+/* An open category takes the full row so its options flow side by side. */
+.wish-category[open] {
+  grid-column: 1 / -1;
+}
+
+.wish-arrow {
+  display: inline-block;
+  transition: rotate 0.15s;
+}
+
 /* String of Christmas lights across the top of every page. */
 .garland {
   display: flex;

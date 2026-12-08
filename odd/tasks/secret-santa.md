@@ -14,6 +14,7 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - S7 — Exclusions: "Sí, poder marcar parejas/excluidos".
 - S8 — Neutral Spanish: "todo el texto debe estar en espanol neutro, como se usa en Ecuador".
 - S10 — Responsive: "No enteindo por que la interfaz esta coo para usarla solo desde un telefono celular. Podemos hacerla responsive?" (screenshot: wishlist checkboxes stretched full width, labels pushed out).
+- S11 — Subcategories: "dentro de las categorias, crees que es buena idea poner subcategorias? por ejemplo en tecnologia audifonos, un mouse, un mouse pad, cosas asi? ... en la lista de deseo apra escoger sedeberia cambair el diseno para que se vea primero la categoria grande y al desplegarlo se vean las subcategorias. Y la persona que ve la lsita, que solo vea las subcateogrias como se muestran actualmetne las categorias".
 - S9 — Wishlist categories: "Para tema de ver que regalo quere, podmeos agregar no solo texto plano a manera de lsita, si no tambien poder sellecionar categorias, Parecido a las ideas de Regalo que esta ahroa, pero solo con categorias".
 
 ## Tasks
@@ -35,6 +36,7 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - T14 [S2] Sticker animations: faster and varied per sticker (spin: snowflake/star; bounce: gift/gingerbread/lollipop; ring: bell; sway: candy cane/stocking; float: ornament/holly/tree) — inline — commit: (this commit) ✅
 - T15 [S2] Tree gets a livelier dance animation; 3 big stickers (ornament, gift, star) straddle the card edges, half hidden, on screens ≥1600px — inline — commit: (this commit) ✅
 - T16 [S2] Removed small duplicates of the big stickers (ornament, gift, star); big ones scattered irregularly behind the content (≥1024px), none in the header band — inline — commit: (this commit) ✅
+- T17 [S11] Subcategories (5–7 per category, generic kinds, no brands); wishlist picks subcategories inside expandable categories (open one spans full row, count badge, opens if it has picks); giver sees only subcategory chips; wishlist field renamed categories→items — inline — commit: (this commit) ✅
 
 ## Log
 
@@ -58,3 +60,4 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L18 (user, verbatim): "Noto que los sticker se mueven de vez en cuando, haz que se muevan un poco mas seguido y con animacion distintas, que alguno bootne otros que giren (como el como de nieve o la estrella) cosas asi"
 - L19 (user, verbatim): "me gusta, pero veo que el arbol no se mueve mucho, dal euna animacion un poc mas movida. Tambine, no se si poidmeos agregar algun sticker en el fondo un poco mas grande que quede de fondo medio tapado entre las tarjetas"
 - L20 (user, verbatim): "los que hiciste grandes quitalos de ser pequenos. Y muevelos un poc mas randomizados por el fondo, el unico detalle sera que los sticker rojos no este arriba por que tapoarian el texto en rojo del titulo, de momento ese seria unico limite"
+- L21 (user, verbatim): "ok, dentro de las categorias, crees que es buena idea poner subcategorias? por ejemplo en tecnologia audifonos, un mouse, un mouse pad, cosas asi? no se de las oras categorias, pero estoy seguro que todos pueden tener sub categorias. Para implementar eso, en la lista de deseo apra escoger sedeberia cambair el diseno para que se vea primero la categoria grande y al desplegarlo se vean las subcategorias. Y la persona que ve la lsita, que solo vea las subcateogrias como se muestran actualmetne las categorias"

@@ -41,7 +41,7 @@ export async function saveWishlistAction(_prev: FormState, formData: FormData): 
   try {
     await saveWishlist(getStore(), text(formData, "eventId"), text(formData, "token"), {
       text: text(formData, "wishlist"),
-      categories: formData.getAll("categories").map(String),
+      items: formData.getAll("items").map(String),
     });
     return { saved: true };
   } catch (e) {

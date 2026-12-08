@@ -1,6 +1,6 @@
 import { randomBytes } from "node:crypto";
 import { draw, DrawError } from "./draw";
-import { GIFT_CATEGORIES } from "./gift-categories";
+import { GIFT_ITEMS } from "./gift-categories";
 import type { Store, StoredEvent, Wishlist } from "./store";
 
 export class ValidationError extends Error {}
@@ -39,8 +39,8 @@ export type ParticipantView = {
   receiver: { name: string; wishlist: Wishlist } | null;
 };
 
-const EMPTY_WISHLIST: Wishlist = { text: "", categories: [] };
-const CATEGORY_IDS = new Set(GIFT_CATEGORIES.map((c) => c.id));
+const EMPTY_WISHLIST: Wishlist = { text: "", items: [] };
+const ITEM_IDS = new Set(GIFT_ITEMS.map((i) => i.id));
 
 const newToken = (bytes: number) => randomBytes(bytes).toString("base64url");
 const nameKey = (name: string) => name.trim().toLocaleLowerCase("es");
@@ -145,7 +145,7 @@ export async function getOrganizerView(
       name: p.name,
       token: p.token,
       seen: Boolean(state.seen[p.id]),
-      hasWishlist: Boolean(state.wishlists[p.id]?.text || state.wishlists[p.id]?.categories.length),
+      hasWishlist: Boolean(state.wishlists[p.id]?.text || state.wishlists[p.id]?.items.length),
     })),
   };
 }
@@ -196,9 +196,9 @@ export async function saveWishlist(store: Store, eventId: string, token: string,
   const text = input.text.trim();
   if (text.length > LIMITS.wishlist)
     throw new ValidationError(`La lista de deseos puede tener hasta ${LIMITS.wishlist} letras.`);
-  if (!input.categories.every((c) => CATEGORY_IDS.has(c)))
-    throw new ValidationError("Una de las categorías elegidas no es válida.");
+  if (!input.items.every((id) => ITEM_IDS.has(id)))
+    throw new ValidationError("Una de las opciones elegidas no es válida.");
   // Stored in catalog order, without repeats.
-  const categories = GIFT_CATEGORIES.map((c) => c.id).filter((id) => input.categories.includes(id));
-  await store.setWishlist(eventId, found.me.id, { text, categories });
+  const items = GIFT_ITEMS.map((i) => i.id).filter((id) => input.items.includes(id));
+  await store.setWishlist(eventId, found.me.id, { text, items });
 }

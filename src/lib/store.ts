@@ -1,6 +1,7 @@
 import { Redis } from "@upstash/redis";
 
-export type Wishlist = { text: string; categories: string[] };
+/** `items` are gift subcategory ids (see gift-categories.ts). */
+export type Wishlist = { text: string; items: string[] };
 
 export type StoredParticipant = { id: string; name: string; token: string };
 
