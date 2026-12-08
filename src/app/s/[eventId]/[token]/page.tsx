@@ -7,7 +7,7 @@ import { GIFT_ITEMS } from "@/lib/gift-categories";
 import { getStore } from "@/lib/store";
 import { WishlistForm } from "./wishlist-form";
 
-export const metadata: Metadata = { title: "Tu sorteo · Amigo Invisible", robots: { index: false } };
+export const metadata: Metadata = { title: "Tu sorteo · Amigo Secreto", robots: { index: false } };
 
 export default function ParticipantPage({ params }: PageProps<"/s/[eventId]/[token]">) {
   return (

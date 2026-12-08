@@ -1,4 +1,4 @@
-# Secret Santa familiar (amigo invisible)
+# Secret Santa familiar (amigo secreto)
 
 Web app inspired by drawnames.com for a family gift exchange: organizer creates a draw, each person gets a secret link (no login), sees who they give to, the USD price limit, gift category ideas and the recipient's wishlist.
 Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI in Spanish.
@@ -65,3 +65,4 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L23 (user, verbatim): "queiro que el texto de ejemplo que esta en el input de que te gustaria recibir, diga algo un poco mas descriptivo, tipo indicaciones de como suar las categorias o si queiren algo especifico poner un link o donde encontrarlo"
 - L24 (user, verbatim): "Lo que queda de esto, diria qu eel boton de Ver a quien le regalo debe ser un poco mejor descrito y que resalte mas, para que sepan que debn clickear ahi, ahora mismo no es tan intuitivo"
 - L25 (user, verbatim): "Pon esa tarjeta arriba, y la de precio maximo abajo. Tambine quita el texto en negro que pusiste de 'Toca el botón rojo de abajo para ver el nombre de la persona a la que le vas a dar el regalo.' o cambia el texto del boton, los dos son muy repetitivos ahora mismo"
+- L26 (user, verbatim): "Cambia el texto por 'para ver quein es tu amigo secreto'" → button; then "SI, cambia por amigo secreto en toda la app" → all UI, metadata, WhatsApp message, README, package name.

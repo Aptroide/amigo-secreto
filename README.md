@@ -1,4 +1,4 @@
-# Amigo Invisible 🎁
+# Amigo Secreto 🎁
 
 A simple family gift-exchange (Secret Santa) web app, designed for people who are not used to technology:
 

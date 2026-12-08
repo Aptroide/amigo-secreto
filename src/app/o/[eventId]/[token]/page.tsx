@@ -5,7 +5,7 @@ import { formatDate, formatUsd } from "@/lib/format";
 import { getStore } from "@/lib/store";
 import { CopyButton, ShareButtons } from "./share-buttons";
 
-export const metadata: Metadata = { title: "Organizador · Amigo Invisible", robots: { index: false } };
+export const metadata: Metadata = { title: "Organizador · Amigo Secreto", robots: { index: false } };
 
 export default function OrganizerPage({ params }: PageProps<"/o/[eventId]/[token]">) {
   return (

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Amigo Invisible 🎁",
-  description: "Sorteo de amigo invisible para la familia, fácil y sin registrarse.",
+  title: "Amigo Secreto 🎁",
+  description: "Sorteo de amigo secreto para la familia, fácil y sin registrarse.",
 };
 
 const BULBS = Array.from({ length: 28 }, (_, i) => i);
