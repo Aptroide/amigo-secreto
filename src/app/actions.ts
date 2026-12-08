@@ -20,7 +20,8 @@ export async function createEventAction(_prev: FormState, formData: FormData): P
       names: formData.getAll("names").map(String),
       exclusions: excludedA
         .map((a, i): [string, string] => [a, excludedB[i] ?? ""])
-        .filter(([a, b]) => a && b),
+        // Only fully empty rows are ignored; half-filled ones are rejected by createEvent.
+        .filter(([a, b]) => a || b),
     });
   } catch (e) {
     if (e instanceof ValidationError) return { error: e.message };

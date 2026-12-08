@@ -37,6 +37,7 @@ describe("createEvent validation", () => {
     ["too few people", { names: ["Ana", "Beto"], exclusions: [] }, "Se necesitan al menos 3 personas."],
     ["duplicate names", { names: ["Ana", "ana ", "Carla"], exclusions: [] }, "Hay nombres repetidos: Ana. Agregá un apellido o apodo para distinguirlos."],
     ["exclusion with unknown name", { exclusions: [["Ana", "Zoe"]] }, "La exclusión usa un nombre que no está en la lista: Zoe."],
+    ["incomplete exclusion", { exclusions: [["Ana", ""]] }, "Elegí las dos personas de cada pareja, o quitá esa pareja."],
     ["exclusion with same person", { exclusions: [["Ana", "Ana"]] }, "Una exclusión tiene que tener dos personas distintas."],
     ["bad date", { date: "24/12/2026" }, "La fecha no es válida."],
     ["budget over 10000", { budgetUsd: 10001 }, "El precio máximo no puede pasar de 10000 dólares."],

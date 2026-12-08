@@ -10,12 +10,19 @@ export function CreateForm() {
   const [budgetUsd, setBudgetUsd] = useState("");
   const [date, setDate] = useState("");
   const [names, setNames] = useState(["", "", ""]);
-  const [exclusions, setExclusions] = useState<[string, string][]>([]);
+  // Exclusions point at rows of `names` (index, -1 = not chosen), so renaming a person keeps their pair.
+  const [exclusions, setExclusions] = useState<[number, number][]>([]);
 
-  const filledNames = names.map((n) => n.trim()).filter(Boolean);
+  const filledRows = names.map((n, i) => ({ i, name: n.trim() })).filter((r) => r.name);
   const setNameAt = (i: number, value: string) => setNames(names.map((n, j) => (j === i ? value : n)));
-  const setExclusionAt = (i: number, side: 0 | 1, value: string) =>
+  const removeNameAt = (i: number) => {
+    setNames(names.filter((_, j) => j !== i));
+    const shift = (k: number) => (k > i ? k - 1 : k);
+    setExclusions(exclusions.filter(([a, b]) => a !== i && b !== i).map(([a, b]) => [shift(a), shift(b)]));
+  };
+  const setExclusionAt = (i: number, side: 0 | 1, value: number) =>
     setExclusions(exclusions.map((pair, j) => (j === i ? (side === 0 ? [value, pair[1]] : [pair[0], value]) : pair)));
+  const nameAt = (k: number) => (k >= 0 ? (names[k] ?? "").trim() : "");
 
   return (
     <form action={formAction} className="flex flex-col gap-6">
@@ -64,7 +71,7 @@ export function CreateForm() {
                 type="button"
                 className="btn btn-secondary"
                 aria-label={`Quitar persona ${i + 1}`}
-                onClick={() => setNames(names.filter((_, j) => j !== i))}
+                onClick={() => removeNameAt(i)}
               >
                 ✕
               </button>
@@ -83,17 +90,29 @@ export function CreateForm() {
         <p>Si dos personas no deberían regalarse entre sí (por ejemplo, una pareja), marcalas acá.</p>
         {exclusions.map(([a, b], i) => (
           <div key={i} className="flex flex-wrap gap-2 items-center">
-            <select name="excludedA" value={a} onChange={(e) => setExclusionAt(i, 0, e.target.value)} className="flex-1">
-              <option value="">Elegí una persona</option>
-              {filledNames.map((n) => (
-                <option key={n} value={n}>{n}</option>
+            <input type="hidden" name="excludedA" value={nameAt(a)} />
+            <input type="hidden" name="excludedB" value={nameAt(b)} />
+            <select
+              aria-label="Primera persona de la pareja"
+              value={nameAt(a) ? a : -1}
+              onChange={(e) => setExclusionAt(i, 0, Number(e.target.value))}
+              className="flex-1"
+            >
+              <option value={-1}>Elegí una persona</option>
+              {filledRows.map((r) => (
+                <option key={r.i} value={r.i}>{r.name}</option>
               ))}
             </select>
             <span className="font-bold">y</span>
-            <select name="excludedB" value={b} onChange={(e) => setExclusionAt(i, 1, e.target.value)} className="flex-1">
-              <option value="">Elegí otra persona</option>
-              {filledNames.filter((n) => n !== a).map((n) => (
-                <option key={n} value={n}>{n}</option>
+            <select
+              aria-label="Segunda persona de la pareja"
+              value={nameAt(b) ? b : -1}
+              onChange={(e) => setExclusionAt(i, 1, Number(e.target.value))}
+              className="flex-1"
+            >
+              <option value={-1}>Elegí otra persona</option>
+              {filledRows.filter((r) => r.i !== a).map((r) => (
+                <option key={r.i} value={r.i}>{r.name}</option>
               ))}
             </select>
             <button
@@ -109,8 +128,8 @@ export function CreateForm() {
         <button
           type="button"
           className="btn btn-secondary"
-          disabled={filledNames.length < 2}
-          onClick={() => setExclusions([...exclusions, ["", ""]])}
+          disabled={filledRows.length < 2}
+          onClick={() => setExclusions([...exclusions, [-1, -1]])}
         >
           ➕ Agregar pareja
         </button>

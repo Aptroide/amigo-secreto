@@ -88,6 +88,8 @@ export async function createEvent(
     );
 
   const exclusionIds: [string, string][] = input.exclusions.map(([a, b]) => {
+    if (!a.trim() || !b.trim())
+      throw new ValidationError("Elegí las dos personas de cada pareja, o quitá esa pareja.");
     for (const n of [a, b]) {
       if (!idByKey.has(nameKey(n)))
         throw new ValidationError(`La exclusión usa un nombre que no está en la lista: ${n.trim()}.`);
