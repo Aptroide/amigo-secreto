@@ -84,6 +84,11 @@ body {
     cursor: wait;
   }
 
+  /* Main call to action: a red ring pulses out of the button so the eye goes straight to it. */
+  .btn-pulse {
+    animation: btn-pulse 1.6s ease-out infinite;
+  }
+
   .btn-secondary {
     background: #fff;
     color: #166534;
@@ -304,6 +309,11 @@ main {
   30% { rotate: calc(var(--r) - 2deg); }
 }
 
+@keyframes btn-pulse {
+  from { box-shadow: 0 4px 0 #7f1d1d, 0 0 0 0 rgb(220 38 38 / 0.55); }
+  to { box-shadow: 0 4px 0 #7f1d1d, 0 0 0 22px rgb(220 38 38 / 0); }
+}
+
 @keyframes twinkle {
   from { opacity: 1; }
   to { opacity: 0.35; }
@@ -321,5 +331,5 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }
-  .garland span, .reveal-pop, .stickers img { animation: none; }
+  .garland span, .reveal-pop, .stickers img, .btn-pulse { animation: none; }
 }

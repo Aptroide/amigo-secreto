@@ -62,12 +62,16 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
               </div>
             </section>
           ) : (
-            <form action={revealAction} className="card text-center flex flex-col gap-3">
+            <form action={revealAction} className="card border-4 border-red-700 text-center flex flex-col gap-4">
               <input type="hidden" name="eventId" value={eventId} />
               <input type="hidden" name="token" value={token} />
-              <p className="text-xl">Asegúrate de que nadie esté mirando tu pantalla 👀</p>
-              <button type="submit" className="btn btn-primary text-2xl py-5">
-                🎁 Ver a quién le regalo
+              <h2 className="text-3xl font-extrabold text-red-700">🎁 ¡Descubre a quién le regalas!</h2>
+              <p className="text-xl">
+                Toca el botón rojo de abajo para ver el nombre de la persona a la que le vas a dar el regalo.
+              </p>
+              <p className="text-gray-700">👀 Antes, asegúrate de que nadie esté mirando tu pantalla.</p>
+              <button type="submit" className="btn btn-primary btn-pulse text-2xl sm:text-3xl py-6">
+                👉 Toca aquí para ver a quién le regalas
               </button>
             </form>
           )}
