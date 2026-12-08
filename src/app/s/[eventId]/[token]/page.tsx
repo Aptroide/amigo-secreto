@@ -40,7 +40,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
           </section>
 
           {view.receiver ? (
-            <section className="card reveal-pop border-4 border-red-700 bg-gradient-to-b from-white to-red-50 text-center flex flex-col gap-3">
+            <section className="card reveal-pop border-4 border-red-700 text-center flex flex-col gap-3">
               <p className="text-xl">🎁 Le regalas a:</p>
               <p className="text-5xl font-extrabold text-red-700">{view.receiver.name}</p>
               <p>🤫 Es un secreto: no se lo cuentes a nadie.</p>
