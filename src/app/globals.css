@@ -176,9 +176,54 @@ body {
   animation: snowfall linear infinite;
 }
 
+/* Die-cut sticker look: white outline + soft shadow, gently swaying. */
+.stickers {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.stickers img {
+  position: absolute;
+  height: auto;
+  rotate: var(--r);
+  filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff)
+    drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 8px rgb(0 0 0 / 0.22));
+  animation: sway 5s ease-in-out infinite alternate;
+}
+
+.stickers img:nth-child(odd) {
+  animation-duration: 6.5s;
+  animation-delay: -2s;
+}
+
+.sticker-wide {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .sticker-wide {
+    display: block;
+  }
+}
+
+/* Phones have no free side margin: stickers would sit behind the text, so hide them. */
+@media (max-width: 639px) {
+  .stickers {
+    display: none;
+  }
+}
+
 main {
   position: relative;
   z-index: 1;
+}
+
+@keyframes sway {
+  from { rotate: calc(var(--r) - 5deg); }
+  to { rotate: calc(var(--r) + 5deg); }
 }
 
 @keyframes twinkle {
@@ -198,5 +243,5 @@ main {
 
 @media (prefers-reduced-motion: reduce) {
   .snow { display: none; }
-  .garland span, .reveal-pop { animation: none; }
+  .garland span, .reveal-pop, .stickers img { animation: none; }
 }

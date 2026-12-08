@@ -27,7 +27,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
   return (
     <>
       <header className="text-center flex flex-col gap-1">
-        <h1 className="text-4xl font-extrabold">¡Hola, {view.myName}! 🎅</h1>
+        <h1 className="text-4xl font-extrabold">¡Hola, {view.myName}! 🎄</h1>
         <p className="text-xl">{view.eventName}</p>
       </header>
 

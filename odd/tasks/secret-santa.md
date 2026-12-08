@@ -29,6 +29,7 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - T8 [S4,S9] Remove "Ideas de regalo"; category list: removed Algo rico/Recuerdos/Una experiencia, kept Hecho a mano, added Tecnología/Juguetes/Herramientas — inline — commit: (this commit) ✅
 - T9 [S9] Wishlist text is primary ("¿Qué te gustaría recibir?"), categories become small optional chips; giver sees text first — inline — commit: (this commit) ✅
 - T10 [S2] Christmas theme on all screens: twinkling light garland, gentle snow (off with reduced motion), candy-cane card stripes, red/green headings, raised buttons, reveal animation — inline — commit: (this commit) ✅
+- T11 [S2] Illustrated SVG Christmas stickers (no Santa) in the page margins; content max 1200px; hidden on phones; 🎅 replaced by 🎄 — inline — commit: (this commit) ✅
 
 ## Log
 
@@ -45,3 +46,5 @@ Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI i
 - L11 (user decisions): "Hecho a mano" → "No, dejarla"; add → Tecnología, Juguetes (para niños), Herramientas.
 - L12 (user, verbatim): "Si, quiero que la lista sea lo principal, y que las categorias sean un exra, asi que las tajetas de las categorias hazlas mas peuqenas"
 - L13 (user, verbatim): "Si, quiero el tema mas navideno, o veo muy sobrio y sin vida, en todas las pantlaas"
+- L14 (user, verbatim): "Esta mejor, talv vez agregar en el fondo stickers de navidad, tipo dulces o cosas asi, nada de papa noels"
+- L15 (user, verbatim): "por sticker me refiero a tipo imagene no siticker tipo emojis cutres"
