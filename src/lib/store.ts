@@ -1,5 +1,7 @@
 import { Redis } from "@upstash/redis";
 
+export type Wishlist = { text: string; categories: string[] };
+
 export type StoredParticipant = { id: string; name: string; token: string };
 
 /** Written once when the draw is made; never modified afterwards. */
@@ -18,7 +20,7 @@ export type StoredEvent = {
 /** Mutable per-participant state, kept apart from the event so concurrent writes never overwrite each other. */
 export type EventState = {
   seen: Record<string, string>;
-  wishlists: Record<string, string>;
+  wishlists: Record<string, Wishlist>;
 };
 
 export interface Store {
@@ -26,7 +28,7 @@ export interface Store {
   getEvent(id: string): Promise<StoredEvent | null>;
   getState(id: string): Promise<EventState>;
   markSeen(id: string, participantId: string): Promise<void>;
-  setWishlist(id: string, participantId: string, text: string): Promise<void>;
+  setWishlist(id: string, participantId: string, wishlist: Wishlist): Promise<void>;
 }
 
 export class MemoryStore implements Store {
@@ -57,8 +59,8 @@ export class MemoryStore implements Store {
   async markSeen(id: string, participantId: string) {
     this.state(id).seen[participantId] ??= new Date().toISOString();
   }
-  async setWishlist(id: string, participantId: string, text: string) {
-    this.state(id).wishlists[participantId] = text;
+  async setWishlist(id: string, participantId: string, wishlist: Wishlist) {
+    this.state(id).wishlists[participantId] = structuredClone(wishlist);
   }
 }
 
@@ -76,15 +78,16 @@ class RedisStore implements Store {
   async getState(id: string) {
     const [seen, wishlists] = await Promise.all([
       this.redis.hgetall<Record<string, string>>(`event:${id}:seen`),
-      this.redis.hgetall<Record<string, string>>(`event:${id}:wish`),
+      this.redis.hgetall<Record<string, Wishlist>>(`event:${id}:wish`),
     ]);
     return { seen: seen ?? {}, wishlists: wishlists ?? {} };
   }
   async markSeen(id: string, participantId: string) {
     await this.redis.hsetnx(`event:${id}:seen`, participantId, new Date().toISOString());
   }
-  async setWishlist(id: string, participantId: string, text: string) {
-    await this.redis.hset(`event:${id}:wish`, { [participantId]: text });
+  async setWishlist(id: string, participantId: string, wishlist: Wishlist) {
+    // Text and categories are one field, written atomically.
+    await this.redis.hset(`event:${id}:wish`, { [participantId]: wishlist });
   }
 }
 

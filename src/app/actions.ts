@@ -39,7 +39,10 @@ export async function revealAction(formData: FormData) {
 
 export async function saveWishlistAction(_prev: FormState, formData: FormData): Promise<FormState> {
   try {
-    await saveWishlist(getStore(), text(formData, "eventId"), text(formData, "token"), text(formData, "wishlist"));
+    await saveWishlist(getStore(), text(formData, "eventId"), text(formData, "token"), {
+      text: text(formData, "wishlist"),
+      categories: formData.getAll("categories").map(String),
+    });
     return { saved: true };
   } catch (e) {
     if (e instanceof ValidationError) return { error: e.message };

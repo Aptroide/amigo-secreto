@@ -98,7 +98,7 @@ describe("participant flow", () => {
     const { eventId, organizerToken, org } = await setup();
     const ana = org.participants.find((p) => p.name === "Ana")!;
     const view = await getParticipantView(store, eventId, ana.token);
-    expect(view).toMatchObject({ eventName: "Navidad 2026", budgetUsd: 30, date: "2026-12-24", myName: "Ana", myWishlist: "" });
+    expect(view).toMatchObject({ eventName: "Navidad 2026", budgetUsd: 30, date: "2026-12-24", myName: "Ana", myWishlist: { text: "", categories: [] } });
     expect(view?.receiver).toBeNull();
     // Opening the page alone (e.g. a WhatsApp link preview) does not count as seen.
     const status = await getOrganizerView(store, eventId, organizerToken);
@@ -122,9 +122,10 @@ describe("participant flow", () => {
     const ana = org.participants.find((p) => p.name === "Ana")!;
     const receiverName = (await revealReceiver(store, eventId, ana.token))!.name;
     const receiver = org.participants.find((p) => p.name === receiverName)!;
-    await saveWishlist(store, eventId, receiver.token, "  Me gustan las plantas  ");
-    expect((await revealReceiver(store, eventId, ana.token))?.wishlist).toBe("Me gustan las plantas");
-    expect((await getParticipantView(store, eventId, receiver.token))?.myWishlist).toBe("Me gustan las plantas");
+    const wish = { text: "Me gustan las plantas", categories: ["cocina", "plantas"] }; // catalog order, no repeats
+    await saveWishlist(store, eventId, receiver.token, { text: "  Me gustan las plantas  ", categories: ["plantas", "cocina", "plantas"] });
+    expect((await revealReceiver(store, eventId, ana.token))?.wishlist).toEqual(wish);
+    expect((await getParticipantView(store, eventId, receiver.token))?.myWishlist).toEqual(wish);
     const status = await getOrganizerView(store, eventId, organizerToken);
     expect(status?.participants.find((p) => p.name === receiverName)?.hasWishlist).toBe(true);
   });
@@ -132,11 +133,29 @@ describe("participant flow", () => {
   it("rejects a wishlist over 500 characters and keeps the previous one", async () => {
     const { eventId, org } = await setup();
     const ana = org.participants[0];
-    await saveWishlist(store, eventId, ana.token, "libros");
-    await expect(saveWishlist(store, eventId, ana.token, "x".repeat(501))).rejects.toThrow(
+    await saveWishlist(store, eventId, ana.token, { text: "libros", categories: ["leer"] });
+    await expect(saveWishlist(store, eventId, ana.token, { text: "x".repeat(501), categories: [] })).rejects.toThrow(
       "La lista de deseos puede tener hasta 500 letras.",
     );
-    expect((await getParticipantView(store, eventId, ana.token))?.myWishlist).toBe("libros");
+    expect((await getParticipantView(store, eventId, ana.token))?.myWishlist).toEqual({ text: "libros", categories: ["leer"] });
+  });
+
+  it("rejects an unknown category and keeps the previous wishlist", async () => {
+    const { eventId, org } = await setup();
+    const ana = org.participants[0];
+    await saveWishlist(store, eventId, ana.token, { text: "", categories: ["leer"] });
+    await expect(saveWishlist(store, eventId, ana.token, { text: "", categories: ["leer", "autos"] })).rejects.toThrow(
+      "Una de las categorías elegidas no es válida.",
+    );
+    expect((await getParticipantView(store, eventId, ana.token))?.myWishlist).toEqual({ text: "", categories: ["leer"] });
+  });
+
+  it("categories alone count as a wishlist for the organizer", async () => {
+    const { eventId, organizerToken, org } = await setup();
+    await saveWishlist(store, eventId, org.participants[0].token, { text: "  ", categories: ["dulces"] });
+    const status = await getOrganizerView(store, eventId, organizerToken);
+    expect(status?.participants[0].hasWishlist).toBe(true);
+    expect(status?.participants[1].hasWishlist).toBe(false);
   });
 
   it("returns null / rejects for an invalid participant token", async () => {
@@ -145,7 +164,7 @@ describe("participant flow", () => {
     expect(await getParticipantView(store, eventId, organizerToken)).toBeNull();
     expect(await revealReceiver(store, eventId, "wrong")).toBeNull();
     expect(await revealReceiver(store, eventId, organizerToken)).toBeNull();
-    await expect(saveWishlist(store, eventId, organizerToken, "hola")).rejects.toThrow("Link no válido.");
-    await expect(saveWishlist(store, eventId, "wrong", "hola")).rejects.toThrow("Link no válido.");
+    await expect(saveWishlist(store, eventId, organizerToken, { text: "hola", categories: [] })).rejects.toThrow("Link no válido.");
+    await expect(saveWishlist(store, eventId, "wrong", { text: "hola", categories: [] })).rejects.toThrow("Link no válido.");
   });
 });

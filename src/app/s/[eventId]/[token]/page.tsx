@@ -44,10 +44,18 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
           <p>🤫 Es un secreto: no se lo cuentes a nadie.</p>
           <div className="text-left bg-amber-50 rounded-xl p-4">
             <p className="font-bold">📝 Lo que le gustaría a {view.receiver.name}:</p>
-            {view.receiver.wishlist ? (
-              <p className="whitespace-pre-wrap">{view.receiver.wishlist}</p>
-            ) : (
-              <p>Todavía no escribió nada. Puedes volver a abrir este link más adelante para ver si agregó algo.</p>
+            {view.receiver.wishlist.categories.length > 0 && (
+              <ul className="flex flex-wrap gap-2 my-2">
+                {GIFT_CATEGORIES.filter((c) => view.receiver!.wishlist.categories.includes(c.id)).map((c) => (
+                  <li key={c.id} className="rounded-full border-2 border-red-700 bg-white px-3 py-1 text-lg font-semibold">
+                    {c.emoji} {c.title}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {view.receiver.wishlist.text && <p className="whitespace-pre-wrap">{view.receiver.wishlist.text}</p>}
+            {!view.receiver.wishlist.text && view.receiver.wishlist.categories.length === 0 && (
+              <p>Todavía no eligió nada. Puedes volver a abrir este link más adelante para ver si agregó algo.</p>
             )}
           </div>
         </section>
@@ -68,7 +76,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
           <p>Algunas ideas para no pasarte de {formatUsd(view.budgetUsd)}:</p>
           <ul className="grid gap-3 sm:grid-cols-2">
             {GIFT_CATEGORIES.map((c) => (
-              <li key={c.title} className="rounded-xl border-2 border-gray-200 p-3">
+              <li key={c.id} className="rounded-xl border-2 border-gray-200 p-3">
                 <p className="text-lg font-bold">
                   {c.emoji} {c.title}
                 </p>
@@ -82,8 +90,7 @@ async function Participant({ params }: Pick<PageProps<"/s/[eventId]/[token]">, "
       <section className="card flex flex-col gap-3">
         <h2 className="text-2xl font-bold">🎀 Tu lista de deseos</h2>
         <p>
-          Cuéntale a quien te regala qué te gusta: un color, tu talla, un hobby o algo que necesites. Solo lo ve
-          esa persona.
+          Cuéntale a quien te regala qué te gusta. Solo lo ve esa persona.
         </p>
         <WishlistForm eventId={eventId} token={token} initial={view.myWishlist} />
       </section>

@@ -1,25 +1,77 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { startTransition, useActionState, useState } from "react";
 import { saveWishlistAction, type FormState } from "@/app/actions";
+import { GIFT_CATEGORIES } from "@/lib/gift-categories";
+import type { Wishlist } from "@/lib/store";
 
-export function WishlistForm({ eventId, token, initial }: { eventId: string; token: string; initial: string }) {
+export function WishlistForm({ eventId, token, initial }: { eventId: string; token: string; initial: Wishlist }) {
   const [state, formAction, pending] = useActionState<FormState, FormData>(saveWishlistAction, {});
-  const [text, setText] = useState(initial);
+  const [text, setText] = useState(initial.text);
+  const [categories, setCategories] = useState(initial.categories);
   const [dirty, setDirty] = useState(false);
 
+  const toggle = (id: string) => {
+    setCategories((prev) => (prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]));
+    setDirty(true);
+  };
+
   return (
-    <form action={(fd) => { setDirty(false); formAction(fd); }} className="flex flex-col gap-3">
+    <form
+      // onSubmit instead of `action`: React resets forms after a successful action, which unchecks
+      // the checkboxes on screen even though they are still selected.
+      onSubmit={(e) => {
+        e.preventDefault();
+        const fd = new FormData(e.currentTarget);
+        setDirty(false);
+        startTransition(() => formAction(fd));
+      }}
+      className="flex flex-col gap-4"
+    >
       <input type="hidden" name="eventId" value={eventId} />
       <input type="hidden" name="token" value={token} />
-      <textarea
-        name="wishlist"
-        rows={4}
-        maxLength={500}
-        placeholder="Por ejemplo: me gustan las plantas y el chocolate. Talla M."
-        value={text}
-        onChange={(e) => { setText(e.target.value); setDirty(true); }}
-      />
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="font-semibold mb-2">Toca las cosas que te gustan (puedes elegir varias):</legend>
+        <div className="grid gap-2 sm:grid-cols-2">
+          {GIFT_CATEGORIES.map((c) => {
+            const checked = categories.includes(c.id);
+            return (
+              <label
+                key={c.id}
+                className={`flex items-center gap-3 rounded-xl border-2 p-3 cursor-pointer text-lg font-semibold ${
+                  checked ? "border-red-700 bg-red-50" : "border-gray-300 bg-white"
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  name="categories"
+                  value={c.id}
+                  checked={checked}
+                  onChange={() => toggle(c.id)}
+                  className="h-6 w-6 shrink-0 accent-red-700"
+                />
+                <span>
+                  {c.emoji} {c.title}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      <label className="flex flex-col gap-1">
+        <span className="font-semibold">¿Algo más? (opcional)</span>
+        <textarea
+          name="wishlist"
+          rows={3}
+          maxLength={500}
+          placeholder="Por ejemplo: me gusta el color azul. Talla M."
+          value={text}
+          onChange={(e) => { setText(e.target.value); setDirty(true); }}
+        />
+      </label>
+
       <button type="submit" className="btn btn-primary" disabled={pending}>
         {pending ? "Guardando…" : "💾 Guardar mi lista"}
       </button>

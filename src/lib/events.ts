@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { draw, DrawError } from "./draw";
-import type { Store, StoredEvent } from "./store";
+import { GIFT_CATEGORIES } from "./gift-categories";
+import type { Store, StoredEvent, Wishlist } from "./store";
 
 export class ValidationError extends Error {}
 
@@ -33,10 +34,13 @@ export type ParticipantView = {
   budgetUsd: number;
   date: string | null;
   myName: string;
-  myWishlist: string;
+  myWishlist: Wishlist;
   /** Only present once this person has tapped "reveal". */
-  receiver: { name: string; wishlist: string } | null;
+  receiver: { name: string; wishlist: Wishlist } | null;
 };
+
+const EMPTY_WISHLIST: Wishlist = { text: "", categories: [] };
+const CATEGORY_IDS = new Set(GIFT_CATEGORIES.map((c) => c.id));
 
 const newToken = (bytes: number) => randomBytes(bytes).toString("base64url");
 const nameKey = (name: string) => name.trim().toLocaleLowerCase("es");
@@ -141,7 +145,7 @@ export async function getOrganizerView(
       name: p.name,
       token: p.token,
       seen: Boolean(state.seen[p.id]),
-      hasWishlist: Boolean(state.wishlists[p.id]),
+      hasWishlist: Boolean(state.wishlists[p.id]?.text || state.wishlists[p.id]?.categories.length),
     })),
   };
 }
@@ -167,9 +171,9 @@ export async function getParticipantView(
     budgetUsd: event.budgetUsd,
     date: event.date,
     myName: me.name,
-    myWishlist: state.wishlists[me.id] ?? "",
+    myWishlist: state.wishlists[me.id] ?? EMPTY_WISHLIST,
     receiver: state.seen[me.id]
-      ? { name: receiver.name, wishlist: state.wishlists[receiver.id] ?? "" }
+      ? { name: receiver.name, wishlist: state.wishlists[receiver.id] ?? EMPTY_WISHLIST }
       : null,
   };
 }
@@ -179,18 +183,22 @@ export async function revealReceiver(
   store: Store,
   eventId: string,
   token: string,
-): Promise<{ name: string; wishlist: string } | null> {
+): Promise<{ name: string; wishlist: Wishlist } | null> {
   const found = await findParticipant(store, eventId, token);
   if (!found) return null;
   await store.markSeen(eventId, found.me.id);
   return (await getParticipantView(store, eventId, token))?.receiver ?? null;
 }
 
-export async function saveWishlist(store: Store, eventId: string, token: string, text: string) {
+export async function saveWishlist(store: Store, eventId: string, token: string, input: Wishlist) {
   const found = await findParticipant(store, eventId, token);
   if (!found) throw new ValidationError("Link no válido.");
-  const wishlist = text.trim();
-  if (wishlist.length > LIMITS.wishlist)
+  const text = input.text.trim();
+  if (text.length > LIMITS.wishlist)
     throw new ValidationError(`La lista de deseos puede tener hasta ${LIMITS.wishlist} letras.`);
-  await store.setWishlist(eventId, found.me.id, wishlist);
+  if (!input.categories.every((c) => CATEGORY_IDS.has(c)))
+    throw new ValidationError("Una de las categorías elegidas no es válida.");
+  // Stored in catalog order, without repeats.
+  const categories = GIFT_CATEGORIES.map((c) => c.id).filter((id) => input.categories.includes(id));
+  await store.setWishlist(eventId, found.me.id, { text, categories });
 }
