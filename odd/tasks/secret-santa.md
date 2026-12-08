@@ -1,0 +1,27 @@
+# Secret Santa familiar (amigo invisible)
+
+Web app inspired by drawnames.com for a family gift exchange: organizer creates a draw, each person gets a secret link (no login), sees who they give to, the USD price limit, gift category ideas and the recipient's wishlist.
+Stack: Next.js (App Router) on Vercel + Upstash Redis (Vercel Marketplace). UI in Spanish.
+
+## Specs
+
+- S1 — Deploy and share: "El objetivo es desplegarla y pasarla a mi familia para haver un intercambii de regalos entre familia." Deploy target: "Vercel".
+- S2 — Easy for older people: "el objetivo es que sea facil de usar y entebder, para que lo usen gente mayor que no esta acostumbrada a la tecnologiia"
+- S3 — No login: "por que si podemos evitar un login seria lo mejor, pero si es necesario que sea unk simple."
+- S4 — Categories, not products: "no quiero que haya regalo de amazon, lo suyo seria buscar mas buen categorias d eregalos, no productos esoecificos."
+- S5 — Price limit: "Lo que si debe haber tambien es un limite de precio de regalo" — currency: "monto solo en dolares".
+- S6 — Wishlist: each person can leave a wishlist that the person giving to them sees ("Sí, con un backend chico").
+- S7 — Exclusions: "Sí, poder marcar parejas/excluidos".
+
+## Tasks
+
+- T1 [S7] Scaffold Next.js + draw algorithm with exclusions and tests — inline — commit: 
+- T2 [S3,S5,S6,S7] Storage (Upstash Redis, in-memory for local dev/tests) + event service: create/draw, participant view, wishlist, organizer status, with tests — inline — commit: 
+- T3 [S2,S3,S4,S5,S6,S7] UI: create page, organizer page (WhatsApp share links), participant page (reveal, budget, categories, wishlist) — inline — commit: 
+- T4 [S1] README with Vercel + Upstash deploy steps; build check — inline — commit: 
+
+## Log
+
+- L1 (user, verbatim): "quiero clonar o reproducti una pagina parecida a esta https://www.drawnames.com/. El objetivo es desplegarla y pasarla a mi familia para haver un intercambii de regalos entre familia. el objetivo es que sea facil de usar y entebder, para que lo usen gente mayor que no esta acostumbrada a la tecnologiia, por que si podemos evitar un login seria lo mejor, pero si es necesario que sea unk simple. tambien, no quiero que haya regalo de amazon, lo suyo seria buscar mas buen categorias d eregalos, no productos esoecificos. Lo que si debe haber tambien es un limite de precio de regalo"
+- L2 (user decisions): wishlist → "Sí, con un backend chico"; exclusions → "Sí, poder marcar parejas/excluidos"; deploy → "Vercel"; price → "monto solo en dolares".
+- L3 (decision): no login; per-person secret links (random tokens) shared by WhatsApp; organizer link shows who opened their link but never the assignments. Minimum 3 participants (with 2 there is no secret); duplicate names rejected (people identify themselves by name).
